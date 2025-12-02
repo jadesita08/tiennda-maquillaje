@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Beauty Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Glamour Beauty Store </h1>
+        </header>
+
+        <div id="loginSection" class="auth-section active">
+            <div class="auth-container">
+                <h2>Iniciar Sesión</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn">Ingresar</button>
+                </form>
+                <div class="toggle-auth">
+                    ¿No tenes cuenta? <a href="#" id="showRegister">Regístrate acá</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="registerSection" class="auth-section">
+            <div class="auth-container">
+                <h2>Registrarse</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn">Crear Cuenta</button>
+                </form>
+                <div class="toggle-auth">
+                    ¿Ya tenes cuenta? <a href="#" id="showLogin">Inicia sesión acá</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainContent" class="main-content">
+            <div class="nav-bar">
+                <div class="nav-links">
+                    <button onclick="showSection('products')">Productos</button>
+                    <button onclick="showSection('cart')">Carrito <span id="cartCount"></span></button>
+                    <button onclick="showSection('game')">Juego</button>
+                    <button onclick="logout()">Cerrar Sesión</button>
+                </div>
+                <div class="user-info">
+                    <span id="userName"></span>
+                </div>
+            </div>
+
+            <div id="productsSection">
+                <div class="country-filter">
+                    <h3 style="text-align: center; color: hotpink; margin-bottom: 15px;">Selecciona un país para ver productos</h3>
+                    <div class="country-buttons">
+                        <button class="country-btn active" onclick="filterByCountry('all')">Todos</button>
+                        <button class="country-btn" onclick="filterByCountry('USA')">Estados Unidos</button>
+                        <button class="country-btn" onclick="filterByCountry('Francia')">Francia</button>
+                        <button class="country-btn" onclick="filterByCountry('Italia')">Italia</button>
+                        <button class="country-btn" onclick="filterByCountry('Corea')">Corea del Sur</button>
+                        <button class="country-btn" onclick="filterByCountry('Japón')">Japón</button>
+                        <button class="country-btn" onclick="filterByCountry('UK')">Reino Unido</button>
+                    </div>
+                </div>
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+
+            <div id="cartSection" class="cart-section">
+                <h2 style="color: hotpink; margin-bottom: 20px;">Mi Carrito de Compras</h2>
+                <div id="cartItems"></div>
+                <div class="cart-total" id="cartTotal"></div>
+                <button class="btn" style="margin-top: 20px;" onclick="clearCart()">Vaciar Carrito</button>
+            </div>
+
+            <div id="gameSection" class="game-section">
+                <div class="game-container">
+                    <h2 style="color: hotpink ; margin-bottom: 20px;">Quiz de Marcas de Maquillaje</h2>
+                    <div class="game-score">Puntuación: <span id="score">0</span></div>
+                    <div id="gameContent"></div>
+                    <button class="btn" style="margin-top: 20px;" onclick="restartGame()">Reiniciar Juego</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
